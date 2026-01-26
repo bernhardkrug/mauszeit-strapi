@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "footers",
+  "info": {
+    "singularName": "footer",
+    "pluralName": "footers",
+    "displayName": "Footers"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "legalLinks": {
+      "type": "component",
+      "component": "elements.link",
+      "repeatable": true
+    },
+    "socialLinks": {
+      "type": "component",
+      "component": "elements.link",
+      "repeatable": true
+    },
+    "pages": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::page.page",
+      "mappedBy": "footer"
+    }
+  }
+}

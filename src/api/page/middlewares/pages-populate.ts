@@ -1,7 +1,3 @@
-/**
- * `pages-populate` middleware
- */
-
 import type {Core} from '@strapi/strapi';
 
 const queryObject = {
@@ -9,10 +5,24 @@ const queryObject = {
         populate: {
             logo: true,
             navigation: {
-                populate: {links: true},
+                populate: {
+                    links: {
+                        populate: {icon: true}
+                    }
+                },
             },
         }
-    }
+    },
+    footer: {
+        populate: {
+            socialLinks: {
+                populate: {icon: true}
+            },
+            legalLinks: {
+                populate: {icon: true}
+            },
+        },
+    },
 }
 
 export default (config, {strapi}: { strapi: Core.Strapi }) => {

@@ -16,9 +16,13 @@
       "type": "boolean"
     },
     "icon": {
-      "type": "component",
-      "component": "elements.image",
-      "repeatable": false
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files"
+      ]
     }
   },
   "config": {}
