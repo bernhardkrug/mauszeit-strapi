@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_elements_images",
+  "info": {
+    "displayName": "Image"
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images",
+        "files"
+      ]
+    },
+    "alt": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "config": {}
+}

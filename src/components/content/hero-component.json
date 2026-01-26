@@ -1,7 +1,7 @@
 {
-  "collectionName": "components_blocks_headers",
+  "collectionName": "components_content_hero_components",
   "info": {
-    "displayName": "Header"
+    "displayName": "HeroComponent"
   },
   "options": {},
   "attributes": {

@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_elements_links",
+  "info": {
+    "displayName": "Link"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "href": {
+      "type": "string",
+      "required": true
+    },
+    "external": {
+      "type": "boolean"
+    },
+    "icon": {
+      "type": "component",
+      "component": "elements.image",
+      "repeatable": false
+    }
+  },
+  "config": {}
+}

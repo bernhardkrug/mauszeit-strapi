@@ -4,7 +4,7 @@
   "info": {
     "singularName": "page",
     "pluralName": "pages",
-    "displayName": "Page"
+    "displayName": "Pages"
   },
   "options": {
     "draftAndPublish": true
@@ -21,10 +21,16 @@
       "maxLength": 32,
       "required": true
     },
+    "header": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::header.header",
+      "inversedBy": "pages"
+    },
     "content": {
       "type": "dynamiczone",
       "components": [
-        "blocks.header"
+        "content.hero-component"
       ]
     }
   }

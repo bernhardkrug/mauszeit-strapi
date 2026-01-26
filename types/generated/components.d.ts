@@ -1,19 +1,46 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
-export interface BlocksHeader extends Struct.ComponentSchema {
-  collectionName: 'components_blocks_headers';
+export interface ContentHeroComponent extends Struct.ComponentSchema {
+  collectionName: 'components_content_hero_components';
   info: {
-    displayName: 'Header';
+    displayName: 'HeroComponent';
   };
   attributes: {
     headline: Schema.Attribute.String;
   };
 }
 
+export interface ElementsImage extends Struct.ComponentSchema {
+  collectionName: 'components_elements_images';
+  info: {
+    displayName: 'Image';
+  };
+  attributes: {
+    alt: Schema.Attribute.String & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images' | 'files'> &
+      Schema.Attribute.Required;
+  };
+}
+
+export interface ElementsLink extends Struct.ComponentSchema {
+  collectionName: 'components_elements_links';
+  info: {
+    displayName: 'Link';
+  };
+  attributes: {
+    external: Schema.Attribute.Boolean;
+    href: Schema.Attribute.String & Schema.Attribute.Required;
+    icon: Schema.Attribute.Component<'elements.image', false>;
+    label: Schema.Attribute.String;
+  };
+}
+
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
-      'blocks.header': BlocksHeader;
+      'content.hero-component': ContentHeroComponent;
+      'elements.image': ElementsImage;
+      'elements.link': ElementsLink;
     }
   }
 }
