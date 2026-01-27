@@ -7,6 +7,9 @@
   "attributes": {
     "headline": {
       "type": "string"
+    },
+    "content": {
+      "type": "blocks"
     }
   },
   "config": {}

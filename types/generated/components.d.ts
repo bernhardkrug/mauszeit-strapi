@@ -6,6 +6,7 @@ export interface ContentHeroComponent extends Struct.ComponentSchema {
     displayName: 'HeroComponent';
   };
   attributes: {
+    content: Schema.Attribute.Blocks;
     headline: Schema.Attribute.String;
   };
 }
