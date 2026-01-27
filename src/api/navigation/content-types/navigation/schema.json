@@ -11,6 +11,11 @@
   },
   "pluginOptions": {},
   "attributes": {
+    "Name": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
     "links": {
       "type": "component",
       "component": "elements.link",
@@ -21,6 +26,18 @@
       "relation": "oneToMany",
       "target": "api::header.header",
       "mappedBy": "navigation"
+    },
+    "footers_social": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::footer.footer",
+      "mappedBy": "socialNavigation"
+    },
+    "footers_legal": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::footer.footer",
+      "mappedBy": "legalNavigation"
     }
   }
 }

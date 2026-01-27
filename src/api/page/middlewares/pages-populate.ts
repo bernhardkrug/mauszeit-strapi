@@ -15,11 +15,19 @@ const queryObject = {
     },
     footer: {
         populate: {
-            socialLinks: {
-                populate: {icon: true}
+            socialNavigation: {
+                populate: {
+                    links: {
+                        populate: {icon: true}
+                    }
+                },
             },
-            legalLinks: {
-                populate: {icon: true}
+            legalNavigation: {
+                populate: {
+                    links: {
+                        populate: {icon: true}
+                    }
+                },
             },
         },
     },

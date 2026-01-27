@@ -444,7 +444,10 @@ export interface ApiFooterFooter extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    legalLinks: Schema.Attribute.Component<'elements.link', true>;
+    legalNavigation: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::navigation.navigation'
+    >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -453,7 +456,10 @@ export interface ApiFooterFooter extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     pages: Schema.Attribute.Relation<'oneToMany', 'api::page.page'>;
     publishedAt: Schema.Attribute.DateTime;
-    socialLinks: Schema.Attribute.Component<'elements.link', true>;
+    socialNavigation: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::navigation.navigation'
+    >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -507,6 +513,11 @@ export interface ApiNavigationNavigation extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    footers_legal: Schema.Attribute.Relation<'oneToMany', 'api::footer.footer'>;
+    footers_social: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::footer.footer'
+    >;
     headers: Schema.Attribute.Relation<'oneToMany', 'api::header.header'>;
     links: Schema.Attribute.Component<'elements.link', true>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
@@ -515,6 +526,9 @@ export interface ApiNavigationNavigation extends Struct.CollectionTypeSchema {
       'api::navigation.navigation'
     > &
       Schema.Attribute.Private;
+    Name: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
     publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &

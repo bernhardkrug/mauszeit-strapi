@@ -32,6 +32,9 @@ export interface ElementsLink extends Struct.ComponentSchema {
     href: Schema.Attribute.String & Schema.Attribute.Required;
     icon: Schema.Attribute.Media<'images' | 'files'>;
     label: Schema.Attribute.String;
+    showLabel: Schema.Attribute.Boolean &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<true>;
   };
 }
 

@@ -11,21 +11,23 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "legalLinks": {
-      "type": "component",
-      "component": "elements.link",
-      "repeatable": true
-    },
-    "socialLinks": {
-      "type": "component",
-      "component": "elements.link",
-      "repeatable": true
-    },
     "pages": {
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::page.page",
       "mappedBy": "footer"
+    },
+    "socialNavigation": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::navigation.navigation",
+      "inversedBy": "footers_social"
+    },
+    "legalNavigation": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::navigation.navigation",
+      "inversedBy": "footers_legal"
     }
   }
 }

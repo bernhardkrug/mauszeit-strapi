@@ -23,6 +23,11 @@
         "images",
         "files"
       ]
+    },
+    "showLabel": {
+      "type": "boolean",
+      "required": true,
+      "default": true
     }
   },
   "config": {}
